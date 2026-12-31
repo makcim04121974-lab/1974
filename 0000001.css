@@ -1,0 +1,672 @@
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #030e1c);
+    font-family: system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    user-select: none;
+    z-index: 0;
+}
+
+img#myIm.im{
+    width: 100%;
+    max-width: 340px;
+    height: 100%;
+    position: relative;
+    transform: translateX(-30px) translateY(0px);
+    cursor: pointer;
+    z-index: 20;
+
+}
+
+
+.pp{
+    transform: translateX(30px) translateY(0px);
+    position: absolute;
+    display: flex;
+    z-index: 20;
+    height: 550px;
+    width: 100%;
+    max-width: 340px;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+#myPp.pp.active .im {
+    animation: fadeOutAndHide 6s forwards;
+    pointer-events: none; /* Кнопка станет доступна для клика сразу после начала исчезновения */
+}
+
+@keyframes fadeOutAndHide {
+    0% {
+        opacity: 1;
+    }
+    99% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+        display: none;
+    }
+}
+
+
+
+#myPp.pp.pen .im {
+    animation: fadeOutAndHide1 10s 15s forwards;
+    pointer-events: none;
+}
+
+@keyframes fadeOutAndHide1 {
+    0% {
+        opacity: 0;
+    }
+    1% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+        display: block;
+    }
+}
+
+
+
+
+.scene {
+    position: absolute;
+    display: flex;
+    width: 100%;
+    max-width: 340px;
+    height: 100%;
+    cursor: pointer;
+    perspective: 1000px;
+    /* background-color: #1248be;*/
+
+}
+
+.envelope {
+    position: absolute;
+    max-width: 340px;
+    width: 100%;
+    height: 100%;
+    background: #e11d48;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+/*.packet{
+     position: relative;
+     align-items: center;
+     justify-content: center;
+     height: 100%;
+     width: 100%;
+     max-width: 340px;
+     transform: translateX(0px) translateY(300px);
+     z-index: 4;
+ }*/
+
+
+
+
+/* Клапан конверта */
+.flap {
+    position: absolute;
+    margin-left: 2px;
+    top: -3px;
+    left: -3px;
+    width: 276px;
+    height: 280px;
+    clip-path: polygon(0 0, 100% 0, 70% 100%, 30% 100%);
+    background: linear-gradient(180deg, #4facfe 0%, #0072ff 50%);
+    transform-origin: top;
+    z-index: 14;
+    transition-delay: 3s;
+    transition-duration: 5s;
+
+
+
+}
+
+#myPp.pp.active .flap,
+#myPp.pp.active .flap4{
+    z-index: 1;
+    transition-duration: 2s;
+    background-image: linear-gradient(180deg, rgba(11, 215, 167, 0.2) 0%, rgba(26, 80, 58, 0.3) 90%),  url("img.png");
+}
+
+
+#myPp.pp.active .flap1{
+    z-index: 1;
+    transition-duration: 2s;
+    background-image: linear-gradient(180deg, rgba(11, 215, 167, 0.3) 0%, rgba(26, 80, 58, 0.2) 30%),  url("img.png");
+}
+
+
+#myPp.pp.active .flap2{
+    z-index: 1;
+    transition-duration: 2s;
+    background-image: linear-gradient(180deg, rgba(26, 80, 58, 0.2) 0%, rgba(11, 215, 167, 0.3) 90%),  url("img.png");
+}
+
+#myPp.pp.active .flap3{
+    z-index: 1;
+    transition-duration: 2s;
+    background-image: linear-gradient(180deg, rgba(11, 215, 167, 0.3) 0%, rgba(26, 80, 58, 0.2) 30%),  url("img.png");
+}
+
+
+
+
+/* Состояние при открытии */
+#myPp.pp.active .flap {
+    transform: rotateX(180deg);
+    z-index: 3;
+    transition-delay: 3s;
+    transition-duration: 5s;
+}
+
+
+#myPp.pp.pen .flap {
+    transform: rotateX(0deg);
+    z-index: 10;
+    transition-delay: 15s;
+    transition-duration: 5s;
+}
+
+
+/* Клапан конверта */
+.flap1 {
+    position: absolute;
+    top: 530px;
+    left: 0;
+    width: 276px;
+    height: 270px;
+    background: linear-gradient(180deg, #4facfe 0%, #0072ff 50%);
+    transform-origin: top;
+    clip-path: polygon(0 0, 100% 0, 70% 100%, 30% 100%);
+    z-index: 9;
+    transition-delay: 4s;
+    transition-duration: 5s;
+}
+
+
+.flap1 {
+    transform: rotateX(180deg);
+}
+
+
+/* Состояние при открытии */
+#myPp.pp.active .flap1 {
+    transform: rotateX(360deg);
+    z-index: 3;
+    transition-delay: 4s;
+    transition-duration: 5s;
+}
+
+
+
+
+#myPp.pp.pen .flap1 {
+    transform: rotateX(180deg);
+    z-index: 9;
+    transition-delay: 15s;
+    transition-duration: 5s;
+}
+
+
+/* Клапан конверта */
+.flap2 {
+    position: absolute;
+    top: 0;
+    left: 138px;
+    width: 138px;
+    height: 530px;
+    clip-path: polygon(0 70%, 100% 100%,  100% 0, 0 30%);
+    transform-origin: top right;
+    z-index: 8;
+    background: linear-gradient(180deg, #0bd7a7 0%, #1a503a 90%);
+    /*   rotate: 90deg;*/
+    transition-delay: 3s;
+    transition-duration: 5s;
+}
+
+
+/* Состояние при открытии */
+#myPp.pp.active .flap2 {
+    transform: rotateY(180deg);
+    z-index: 3;
+    transition-delay: 3s;
+    transition-duration: 5s;
+}
+
+
+#myPp.pp.pen .flap2 {
+    transform: rotateY(0deg);
+    z-index: 9;
+    transition-delay: 15s;
+    transition-duration: 5s;
+}
+
+
+/* Клапан конверта */
+.flap3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 138px;
+    height: 530px;
+    transform-origin: top left;
+    clip-path: polygon(0 0, 100% 30%,  100% 70%, 0 100%);
+    z-index: 8;
+    background: linear-gradient(180deg, #1a503a 0%, #0bd7a7 90%);
+    /*  rotate: 90deg;*/
+    transition-delay: 3s;
+    transition-duration: 5s;
+}
+
+
+/* .flap3 {
+     transform: rotateX(180deg);
+ }*/
+
+
+/* Состояние при открытии */
+#myPp.pp.active .flap3 {
+    transform: rotateY(180deg);
+    z-index: 3;
+    transition-delay: 3s;
+    transition-duration: 5s;
+}
+
+
+#myPp.pp.pen .flap3 {
+    transform: rotateY(0deg);
+    z-index: 9;
+    transition-delay: 15s;
+    transition-duration: 5s;
+}
+
+
+.flap4 {
+    position: absolute;
+    top: -1px;
+    left: 3px;
+    width: 276px;
+    height: 530px;
+    background-color: #626467;
+    /* x y размытие растяжение цвет */
+    box-shadow: 0 0 60px 10px rgb(136 167 234 / 0.8);
+    z-index: 1;
+}
+
+
+
+#myPp.pp.active .page1 {
+    transform: translateY(-50px) scale(3.05);
+    z-index: 4;
+    transition-delay: 10s;
+    transition-duration: 5s;
+}
+
+
+#myPp.pp.pen .page1 {
+    transform: translateY(0px)  translateX(5px)scale(1);
+    z-index: 4;
+    transition-delay: 10s;
+    transition-duration: 5s;
+}
+
+
+
+.scene.open .p1{
+    z-index: 1;
+    transition:
+        transform 0s cubic-bezier(0.4, 0, 0.2, 1),
+        z-index 0s linear 0s;
+    transition-property: opacity;
+    transition-duration: 5s;
+    opacity: 0;
+}
+
+
+/* Стили для холста с салютом */
+#confetti-canvas {
+    /* position: fixed;
+     top: 0;
+     left: 0;*/
+    width: 100%;
+    max-width: 340px;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none; /* Важно: пропускает клики сквозь себя */
+    z-index: 99;
+}
+
+
+
+
+.page1{
+    position: absolute;
+    width: 100%;
+    max-width: 270px;
+    height: 100%;
+    max-height: 510px;
+    align-items: center;
+    justify-content: center;
+    background-image: url("ovechka.jpg");
+    background-repeat: no-repeat;
+    z-index: 3;
+    background-size: 100% 100%;
+    transform: translateX(1%) translateY(2%);
+
+}
+
+
+#myPage.page1.page.active{
+    background-image: url("ovechka.jpg");
+}
+
+.video {
+    position: absolute; /* Меняем fixed на absolute */
+    left: 1px; /* Центрируем внутри рамки */
+    max-width: 270px;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    background-image: url("ovechka.jpg");
+    background-size: 100% 100%;
+    background-repeat: no-repeat ;
+    transform: translateX(-1%) translateY(0%);
+    opacity: 1;
+    transition-duration: 7s;
+}
+
+
+video#myVideo {
+    position: absolute; /* Меняем fixed на absolute */
+    left: 1px;       /* Центрируем внутри рамки */
+    height: 100%;
+    width: 100%;
+    padding-right: 2px;
+    background-size: 100% 100%;
+    z-index: 5;
+}
+
+
+#myVideo.active {
+    opacity: 0;
+    transition-delay: 3s;
+    transition-duration: 7s;
+}
+
+
+#myVideo {
+    opacity: 1;
+    transition-delay: 3s;
+    transition-duration: 7s;
+}
+
+
+.carde{
+    position: absolute;
+    margin-left: -2px;
+    height: 100%;
+    width: 100%;
+    z-index: 6;
+    transform: translateX(0%) translateY(8%);
+}
+
+
+.card_1,
+.card_2,
+.card_3,
+.card_4,
+.card_5,
+.card_6{
+    display: inline-flex;
+    width: 100%;
+    max-width: 270px;
+    height: 100%;
+    max-height: 75px;
+    cursor: pointer;
+    margin-left: 1px;
+    z-index: 5;
+
+}
+
+
+.card-inner_1, .card-inner_2,
+.card-inner_3, .card-inner_4 {
+    position: relative;
+    perspective: 1500px;
+    -webkit-tap-highlight-color: transparent;
+    width: 100%;
+    height: 14vh;
+    max-width: 75px;
+    max-height: 75px;
+    margin-left: 0;
+    transition: transform 5s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.card-front, .card-back{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    max-width: 75px;
+    max-height: 75px;
+    margin-left: 0;
+    backface-visibility: hidden;
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+
+.card-front img, .card-back img{
+    width: 99%;
+    height: 99%;
+    max-width: 70px;
+    max-height: 70px;
+    object-fit: cover;
+    display: block;
+}
+
+
+.card-back{
+    transform: rotateX(-180deg);
+}
+
+
+/* --- Анимации для 1-й карточки (крутится «на себя») --- */
+@keyframes rotateXForward {
+    from { transform: rotateX(0deg); }
+    to { transform: rotateX(180deg); }
+}
+@keyframes rotateXBackward {
+    from { transform: rotateX(180deg); }
+    to { transform: rotateX(0deg); }
+}
+
+/* --- Анимации для 2-й карточки (крутится «от себя») --- */
+@keyframes rotateXForward1 {
+    from { transform: rotateX(0deg); }
+    to { transform: rotateX(-180deg); }
+}
+@keyframes rotateXBackward1 {
+    from { transform: rotateX(-180deg); }
+    to { transform: rotateX(0deg); }
+}
+
+.card_1,
+.card_2,
+.card_3,
+.card_4,
+.card_5,
+.card_6{
+    perspective: 1000px; /* Добавляет глубину 3D-пространства */
+}
+
+
+
+/* Классы запуска для 1-й карточки лицо*/
+#myCard.carde.active .card-inner_1,
+#myCard.carde.active .card-inner_3{
+    animation: rotateXForward 5s ease-in-out forwards;
+    animation-delay: 2s;
+}
+
+
+.card-inner_1,
+.card-inner_3 {
+    animation: rotateXBackward 5s ease-in-out forwards;
+    animation-delay: 8s;
+}
+
+
+/* Классы запуска для 2-й карточки лицо */
+#myCard.carde.active .card-inner_2,
+#myCard.carde.active .card-inner_4  {
+    animation: rotateXForward1 6s ease-in-out forwards;
+    animation-delay: 1s;
+}
+
+
+.card-inner_2,
+.card-inner_4{
+    animation: rotateXBackward1 6s ease-in-out forwards;
+    animation-delay: 7s;
+}
+
+
+#myCb.cardback.active .card-back {
+    opacity: 0;
+    transition-duration: 10s;
+    transition-delay: 10s;
+
+}
+
+.card-back{
+    opacity: 1;
+    transition-delay: 5s;
+    transition-duration: 5s;
+}
+
+
+
+.card_1{
+    margin-top: 1px;
+}
+
+
+.card_2,
+.card_3,
+.card_4,
+.card_5,
+.card_6{
+    margin-top: -8px;
+}
+
+
+.block-1 {
+    position: absolute;
+    z-index: 7;
+    height: 350px;
+    width: 170px;
+    transform: translateX(0) translateY(100%)
+}
+
+
+
+.btn {
+    position: relative;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    color: #1154e5;
+    text-align: center;
+    user-select: none;
+    width:  100%;
+    padding: 10px 1px;
+    z-index: 8;
+    max-width: 270px;
+    max-height: 600px; /* чтобы текст не выделялся при частых кликах */
+    transform: translateX(0%)  translateY(1100%);
+    background: linear-gradient(180deg, #4facfe 0%, #0072ff 100%);
+
+    /* Светлый блик сверху (inset) + тень снизу */
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 4px 10px rgba(0, 114, 255, 0.3);
+
+}
+
+.btn:active{
+    background: linear-gradient(180deg, #0072ff 0%, #4facfe 100%);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+    transform: translateY(1101%);
+}
+
+
+
+
+
+.block_0 {
+    position: absolute;
+    flex-shrink: 0;
+    height: 30px;
+    width: 100%;
+    max-width: 270px;
+    z-index: 8;
+}
+
+
+.stroke {
+    display: flex;
+    width: 100%;
+    max-width: 3000px;
+    overflow: hidden;
+    color:  #020750;
+}
+
+p.strokeitem {
+    flex-shrink: 0;
+    font-size: 14px;
+    line-height: 2.8;
+    font-weight: bold;
+    text-transform: uppercase;
+    white-space: nowrap;
+    background-size: cover;
+
+    margin-top: -1px;
+}
+
+
+
+#myStroke.stroke.active p.strokeitem {
+    animation: running-animation 20s linear infinite;
+}
+
+@keyframes running-animation {
+    0% {
+        transform: translateZ(0);
+    }
+
+    100% {
+        transform: translate3d(-100%, 0, 0);
+    }
+}
+
+
+
